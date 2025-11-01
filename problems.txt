@@ -1,0 +1,292 @@
+1.fing the greater number betwwen given number using conditions.
+  // let a = 10;
+        // let b = 20;
+        // let c = 30;
+
+        // if (a > b && a > c) {
+        //     console.log(a, " a is greater");
+        // }
+        // else {
+        //     if (b > c) {
+        //         console.log(b, " b is greater");
+        //     }
+        //     else {
+        //         console.log(c, " c is greater");
+        //     }
+        // }
+
+        // let res = (a > b) ? "a is greater" : (b > c) ? "b is greater" : "c is greater"
+        // console.log(res);
+
+
+Q2.print numbers from 1 - 10 without using less than symbol
+
+        1.
+        for (i = 1; !(i >= 10 + 1); i++) {
+            console.log(i);
+        }
+
+        2.
+        for (i = 1; !(i == 10 + 1); i++) {
+            console.log(i);
+        }
+
+
+        for (i = -1; i >= -10; i--) {
+            console.log(i);
+
+        }
+
+Q3.write a program to print 10 to 1 without using greater than or less than operator
+
+
+        for (i = 10; !(i == 0); i--) {
+            console.log(i);
+        }
+
+Q4.write a program to print - 1 to - 10 without using greater than symbol
+
+        for (i = -1; i >= -10; i--) {
+            console.log(i);
+
+        }
+
+
+
+
+
+        20 - 11 - 24-------
+
+Q5.warp to print sum of digits in a number
+
+        let num = prompt("Enter Numbers")
+        num = num.toString()
+        sum = 0
+        for (i = 0; i < num.length; i++) {
+            sum += Number(num[i])
+        }
+        console.log(sum);
+
+        for (val of num) {
+            sum += Number(val)
+        }
+        console.log(sum);
+
+
+Q6.print even sum and odd sum
+        let num = "123456789"
+        eve = 0
+        odd = 0
+        for (i of num) {
+            (i % 2 == 0) ? eve += Number(i) : odd += Number(i);
+        }
+        console.log(`even sum - ${eve} odd sum - ${odd}`);
+
+Q7.find the prime number
+logic:(the prime number logic is when a number divided by 1 or itself like 1%7==0 or 7%1==0 then only is prime
+       otherwise the number divided by multiple numbers like 9%1==0,3%9==0,1%9==0 so it is not prime)
+        let num =7
+        let flag=true
+        if(num>1){
+        for(let i=2;i<num;i++){
+        if(num%i==0){
+        flag=false
+        break
+        }
+        }
+        if(flag){
+            console.log(num, "prime");  
+        }else{
+            console.log(num,"not prime");
+        }
+        }else{
+          console.log("please give a valid number")
+        }
+
+Q8.Wap(sum) to print non prime numbers during a loop of a number
+logic:(here in the same prime number code we just add the non prime numbers using += operator to the sum variable)
+     let num =22
+        let flag=true
+        let sum=0
+        if(num>1){
+        for(let i=2;i<num;i++){
+        if(num%i==0){
+       sum+=i
+        flag=false
+        
+        }
+        }
+        if(flag){
+            console.log(num, "prime");  
+        }else{
+            console.log(num,"not prime"+", "+sum, "is sum  of non primes");
+        }
+        }else{
+          console.log("please give a valid number")
+        }
+
+Q9.Wap(sum) to print non prime numbers in a number
+(ex.393942 ans.10)   
+        let num = "393942"
+        let non_prime=0//12
+        for(let i of num){//3
+        let flag=true//FALSE
+            for(let j=2;j<i;j++){//3 3<3
+                if(i%j==0){//3%2
+                  flag=false
+                }
+            }
+            if(!flag){//true
+                non_prime+=Number(i)//3
+            }
+        }
+        console.log(non_prime)//23
+
+
+Q11.print prime numbers from 2 - 100;
+        let num = 100;
+        let primeNumbers = "";
+        let notPrimeNumbers = "";
+        for (let i = 2; i <= num; i++) {
+          let isPrime = true;
+          for (let j = 2; j < i; j++) {
+            if (i % j == 0) {
+              isPrime = false;
+              break;
+            }
+          }
+          if (isPrime) {
+            primeNumbers += i + " ";      // add number to string
+          } else {
+            notPrimeNumbers += i + " ";   // add number to string
+          }
+        }
+        console.log("Not Prime: " + notPrimeNumbers);
+        console.log("Prime: " + primeNumbers);
+
+Q12.find the factorial of the number
+logic:(first we need to loop the number then next multiply the looped numbers)
+        let num=3;
+        let sum=1
+        for(i=1;i<=num;i++){
+        sum*=i
+        }
+        console.log(sum)
+
+  using recursive method to find factorial      
+        function factorial(num){
+          if(num==1){
+            return 1
+          }
+        return num*factorial(num-1)//return stored like this 5(4(3(2(factorial(1)))))
+        }
+        console.log(factorial(3));
+
+Q13. find the min and max numbers in a string
+        let str = "123450";
+        let max = str[0]; //5
+        let min = str[0]; //0
+
+        for (let i of str) { //0
+          if (i > max) {
+            max = i;
+          }
+          if (i < min) {
+            min = i;
+          }
+        }
+        console.log(max,min);
+
+Q14.find the min and max in a num of array
+        let arr=[2,3,4,6,7,8077,1,222,98,6]
+        let min=arr[0];//2
+        let max=arr[0]//4
+        for (let i of arr){
+          if(i<min){//6<2
+              min=i
+          }if(i>max){//4>2
+              max=i
+          }
+        }
+          console.log(min,max)
+
+Q15.find the largest top 3 numbers in an arraylet arr=[30,55,382,,656,6765,77]
+        let first=arr[0]//382
+        let second=arr[0]//55
+        let third=arr[0]//382
+        for (let i of arr){
+            if(i>first){//77>382
+                third=second//30
+                second=first//55
+                first=i//382
+            }else if(i>second && i!==first){//77>55 77!==382
+                third=second//55
+                second=i//77
+            }else if(i>third && i!==second){//77>55 77!==77
+                third=i
+            }
+        }
+        console.log(first,second,third)
+
+Q16.Sorting an array in ascending using bubble Sorting
+logic:(here the loop over when a codition false)
+        let arr = [2, 6, 8, 45, 3, 10];
+        for (let i = 0; i < arr.length - 1; i++) {
+          console.log(`i value: ${i + 1}:`);
+          for (let j = 0; j < arr.length - i - 1; j++) {
+            console.log(`Comparing j: ${j} and j+1: ${j + 1}`);
+            if (arr[j] > arr[j + 1]) {
+              let temp = arr[j];
+              arr[j] = arr[j + 1];console.log(arr[j]);
+              arr[j + 1] = temp;console.log(temp);
+              
+            }
+          }
+        }
+        console.log("Sorted array:", arr);
+
+Q17. Sum of All Elements i an array
+        let arr=[3,5,7,2,1]
+        let sum=0
+        for(let i of arr){
+          sum+=i
+        }
+        console.log(sum);
+
+Q18.Remove Duplicates from an array and find duplicates
+  logic:(We’ll use nested loops,
+  Outer loop → pick each element,
+  Inner loop → check if it already exists in the new array,
+  If not found → add it)
+          let arr=[3,7,7,1,6,9,2,3,1]
+          let duparr=[]
+          let removeDuplicates=[]
+          let uniq=[]
+          for(let i=0;i<arr.length;i++){
+            let flag=false
+          for(let j=0;j<duparr.length;j++){
+            if(arr[i]===duparr[j]){
+          removeDuplicates[removeDuplicates.length]=arr[i]
+          flag=true
+          break
+        }
+          }
+          if(!flag){
+            duparr[duparr.length]=arr[i]
+          }
+          }
+        for(let i of duparr){
+          let bool=false
+          for(let j of removeDuplicates){
+            if(i==j){
+              bool=true
+            break
+            }
+          }
+          if(!bool){
+            uniq[uniq.length]=i
+          }
+        }
+    console.log(duparr,removeDuplicates,uniq);
+
+Q19.
